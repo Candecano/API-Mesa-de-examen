@@ -3,7 +3,7 @@ import mysql from "mysql2/promise";
 const pool = mysql.createPool({
   host: "localhost",
   user: "root", 
-  password: "1234",
+  password: "19951230",
   database: "mesas de examenes",
   waitForConnections: true,
   connectionLimit: 10,

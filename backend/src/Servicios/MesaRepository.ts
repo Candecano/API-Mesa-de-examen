@@ -38,6 +38,13 @@ export class MesaRepository {
     );
     return rows as any[];
   }
+
+  async quitarMesaRespondida(idMesa: number, idProfesor: number): Promise<void> {
+    await pool.execute(
+      `DELETE FROM mesadeexamen WHERE idMesa = ? AND idProfesor = ?`,
+      [idMesa, idProfesor]
+    );
+  }
 }
 
 

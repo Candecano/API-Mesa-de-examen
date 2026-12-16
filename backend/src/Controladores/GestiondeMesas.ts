@@ -33,15 +33,25 @@ export const asignarMesa = async (req: Request, res: Response) => {
 //confirmacion que el profesor puede asistir
 export const confirmarMesa = async (req: Request, res: Response) => {
   const { idProfesor, idMesa } = req.body;
-  await facade.confirmarMesa(idProfesor, idMesa);
-  res.status(200).json({ mensaje: "Se registro la asistencia" });
+  try {
+    await mesaRepo.quitarMesaRespondida(Number(idMesa), Number(idProfesor));
+    res.status(200).json({ mensaje: "Se registro la asistencia" });
+  } catch (error) {
+    console.error("Error al confirmar mesa:", error);
+    res.status(500).json({ mensaje: "No se pudo registrar la asistencia" });
+  }
 };
 
 //el profesor no puede asistir a la mesa
 export const rechazarMesa = async (req: Request, res: Response) => {
   const { idProfesor, idMesa } = req.body;
-  await facade.rechazarMesa(idProfesor, idMesa);
-  res.status(200).json({ mensaje: "Se registro la inasistencia" });
+  try {
+    await mesaRepo.quitarMesaRespondida(Number(idMesa), Number(idProfesor));
+    res.status(200).json({ mensaje: "Se registro la inasistencia" });
+  } catch (error) {
+    console.error("Error al rechazar mesa:", error);
+    res.status(500).json({ mensaje: "No se pudo registrar la inasistencia" });
+  }
 };
 
 export const notificarMesaDePrueba = async (req: Request, res: Response) => {
